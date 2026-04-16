@@ -1,0 +1,20 @@
+failed_attempts = {}
+
+def login(username, password):
+    # Dummy correct credentials
+    correct_password = "admin123"
+
+    if password != correct_password:
+        failed_attempts[username] = failed_attempts.get(username, 0) + 1
+        print("Login Failed!")
+
+        if failed_attempts[username] >= 3:
+            print(f"⚠ ALERT! Multiple failed attempts for user: {username}")
+    else:
+        print("Login Successful!")
+        failed_attempts[username] = 0
+
+# Testing
+login("user1", "wrong")
+login("user1", "wrong")
+login("user1", "wrong")
